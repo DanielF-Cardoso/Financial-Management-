@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="Fiap.FinancialManagement.Api\Fiap.FinancialManagement.Api.csproj" />
+  <Project Path="Fiap.FinancialManagement.Application/Fiap.FinancialManagement.Application.csproj" />
+  <Project Path="Fiap.FinancialManagement.Domain/Fiap.FinancialManagement.Domain.csproj" />
+  <Project Path="Fiap.FinancialManagement.Infrastructure/Fiap.FinancialManagement.Infrastructure.csproj" />
+  <Project Path="Fiap.FinancialManagement.IntegrationTests/Fiap.FinancialManagement.IntegrationTests.csproj" />
+  <Project Path="Fiap.FinancialManagement.UnitTests/Fiap.FinancialManagement.UnitTests.csproj" />
+</Solution>

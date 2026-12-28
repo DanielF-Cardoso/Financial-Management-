@@ -1,0 +1,44 @@
+@host = http://localhost:5177
+@token = paste_the_access_token_here
+@foodCategoryId = a0000000-0000-0000-0000-000000000003
+
+### Register
+POST {{host}}/api/auth/register
+Content-Type: application/json
+
+{ "name": "Mary Smith", "email": "mary@example.com", "password": "Password123" }
+
+### Login
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{ "email": "mary@example.com", "password": "Password123" }
+
+### Create budget
+POST {{host}}/api/budget
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "categoryId": "{{foodCategoryId}}", "year": 2026, "month": 12, "limit": 100 }
+
+### Create expense
+POST {{host}}/api/expense
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "description": "Market", "amount": 150.55, "date": "2026-12-20", "paymentMethod": "Pix", "categoryId": "{{foodCategoryId}}" }
+
+### Budget alerts
+GET {{host}}/api/budgetalert
+Authorization: Bearer {{token}}
+
+### Monthly balance
+GET {{host}}/api/report/balance?year=2026&month=12
+Authorization: Bearer {{token}}
+
+### GraphQL
+POST {{host}}/graphql
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "query": "{ expenses { totalItems items { description amount category } } }" }

@@ -1,0 +1,28 @@
+syntax = "proto3";
+
+option csharp_namespace = "Fiap.FinancialManagement.Api.Grpc";
+
+package financial;
+
+service FinancialSummary {
+  rpc GetMonthlySummary (MonthlySummaryRequest) returns (MonthlySummaryReply);
+}
+
+message MonthlySummaryRequest {
+  int32 year = 1;
+  int32 month = 2;
+}
+
+message MonthlySummaryReply {
+  int32 year = 1;
+  int32 month = 2;
+  string total_income = 3;
+  string total_expense = 4;
+  string balance = 5;
+  repeated CategorySummary categories = 6;
+}
+
+message CategorySummary {
+  string category = 1;
+  string total = 2;
+}
